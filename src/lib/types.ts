@@ -1,14 +1,3 @@
-import type { Timestamp } from 'firebase/firestore';
-
-export type UserProfile = {
-  uid: string;
-  displayName: string;
-  email: string | null;
-  age?: number;
-  preferredLanguage?: 'English' | 'Hindi' | 'Urdu';
-  writingStyle?: 'Modern' | 'Romantic' | 'Sad' | 'Classical' | 'Fun/Playful';
-  isGuest: boolean;
-};
 
 export type Poem = {
   id: string;
@@ -17,5 +6,5 @@ export type Poem = {
   emotion: string;
   keywords?: string;
   content: string;
-  createdAt: Timestamp;
+  createdAt: Date; // Changed from Timestamp
 };

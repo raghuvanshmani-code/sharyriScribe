@@ -25,6 +25,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from '../ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import ShayariCard from './shayari-card';
+import type { Poem } from '@/lib/types';
 
 const generatorSchema = z.object({
   scenario: z.string().min(10, { message: 'Please describe the scenario in at least 10 characters.' }),
@@ -38,7 +39,7 @@ export default function ShayariGenerator() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [shayaris, setShayaris] = useState<string[]>([]);
+  const [shayaris, setShayaris] = useState<Poem[]>([]);
   const [imageThemes, setImageThemes] = useState<string[]>([]);
   const [lastSubmission, setLastSubmission] = useState<z.infer<typeof generatorSchema> | null>(null);
 
@@ -100,7 +101,16 @@ export default function ShayariGenerator() {
         ...values,
         imageTheme: imageThemes.join(', '),
       });
-      setShayaris(result.shayariVariations);
+      const poems: Poem[] = result.shayariVariations.map((content, index) => ({
+        id: `${Date.now()}-${index}`, // Simple unique ID for session
+        userId: 'guest',
+        content,
+        scenario: values.scenario,
+        emotion: values.emotion,
+        keywords: values.keywords,
+        createdAt: new Date(), // Using client date for simplicity
+      }));
+      setShayaris(poems);
     } catch (error) {
        toast({
         variant: 'destructive',
@@ -249,13 +259,10 @@ export default function ShayariGenerator() {
                 </Button>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
-                {shayaris.map((shayari, index) => (
+                {shayaris.map((poem, index) => (
                   <ShayariCard
                     key={index}
-                    content={shayari}
-                    scenario={lastSubmission?.scenario ?? ''}
-                    emotion={lastSubmission?.emotion ?? ''}
-                    keywords={lastSubmission?.keywords}
+                    poem={poem}
                   />
                 ))}
               </div>
