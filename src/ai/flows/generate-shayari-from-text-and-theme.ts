@@ -16,7 +16,6 @@ const GenerateShayariFromTextAndThemeInputSchema = z.object({
   emotion: z.string().describe('The emotion or intent of the shayari (e.g., Love, Sadness).'),
   language: z.string().describe('Preferred language for the shayari (English, Hindi, Urdu).'),
   keywords: z.string().optional().describe('Optional keywords to include in the shayari.'),
-  imageTheme: z.string().optional().describe('Optional themes extracted from an uploaded image.'),
 });
 export type GenerateShayariFromTextAndThemeInput = z.infer<typeof GenerateShayariFromTextAndThemeInputSchema>;
 
@@ -49,7 +48,6 @@ Generate 2-3 unique, high-quality Shayari variations based on the provided detai
 - **Primary Emotion/Intent:** {{{emotion}}}
 - **Language:** {{{language}}}
 - **Keywords to include (if any):** {{#if keywords}}{{{keywords}}}{{else}}None{{/if}}
-- **Themes from image (if any):** {{#if imageTheme}}{{{imageTheme}}}{{else}}None{{/if}}
 
 Please generate 2-3 distinct and exquisitely formatted Shayari variations. The output must be a JSON object containing an array of strings, where each string is a complete Shayari.`,
 });

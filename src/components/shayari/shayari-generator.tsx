@@ -18,11 +18,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Loader2, UploadCloud, Wand2, RefreshCw } from 'lucide-react';
+import { Loader2, Wand2, RefreshCw } from 'lucide-react';
 import { generateShayariFromTextAndTheme } from '@/ai/flows/generate-shayari-from-text-and-theme';
-import { suggestThemesFromImage } from '@/ai/flows/suggest-themes-from-image';
 import { useToast } from '@/hooks/use-toast';
-import { Badge } from '../ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import ShayariCard from './shayari-card';
 import type { Poem } from '@/lib/types';
@@ -38,9 +36,7 @@ export default function ShayariGenerator() {
   const { toast } = useToast();
 
   const [isLoading, setIsLoading] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
   const [shayaris, setShayaris] = useState<Poem[]>([]);
-  const [imageThemes, setImageThemes] = useState<string[]>([]);
   const [lastSubmission, setLastSubmission] = useState<z.infer<typeof generatorSchema> | null>(null);
 
   const form = useForm<z.infer<typeof generatorSchema>>({
@@ -53,44 +49,6 @@ export default function ShayariGenerator() {
     }
   });
 
-  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    setIsUploading(true);
-    setImageThemes([]);
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = async () => {
-      try {
-        const imageDataUri = reader.result as string;
-        const result = await suggestThemesFromImage({ imageDataUri });
-        setImageThemes(result.themes);
-        toast({
-          title: 'Image Analyzed',
-          description: 'Themes have been extracted from your image.',
-        });
-      } catch (error) {
-        toast({
-          variant: 'destructive',
-          title: 'Image Analysis Failed',
-          description: 'Could not analyze the image. Please try another one.',
-        });
-      } finally {
-        setIsUploading(false);
-      }
-    };
-    reader.onerror = () => {
-        toast({
-          variant: 'destructive',
-          title: 'Image Read Failed',
-          description: 'There was an error reading the image file.',
-        });
-        setIsUploading(false);
-    }
-  };
-
   const onSubmit = async (values: z.infer<typeof generatorSchema>) => {
     setIsLoading(true);
     setShayaris([]);
@@ -99,7 +57,6 @@ export default function ShayariGenerator() {
     try {
       const result = await generateShayariFromTextAndTheme({
         ...values,
-        imageTheme: imageThemes.join(', '),
       });
       const poems: Poem[] = result.shayariVariations.map((content, index) => ({
         id: `${Date.now()}-${index}`, // Simple unique ID for session
@@ -204,22 +161,6 @@ export default function ShayariGenerator() {
                     </FormItem>
                   )}
                 />
-                <FormItem>
-                  <FormLabel>Upload Image (Optional)</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Input id="image-upload" type="file" accept="image/*" className="w-full" onChange={handleImageUpload} disabled={isUploading}/>
-                      <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                         {isUploading ? <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /> : <UploadCloud className="h-5 w-5 text-muted-foreground" />}
-                      </div>
-                    </div>
-                  </FormControl>
-                   {imageThemes.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-2">
-                        {imageThemes.map(theme => <Badge key={theme} variant="secondary">{theme}</Badge>)}
-                    </div>
-                  )}
-                </FormItem>
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
                   Generate Shayari
