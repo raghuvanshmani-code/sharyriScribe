@@ -33,12 +33,16 @@ const prompt = ai.definePrompt({
   name: 'generateShayariFromTextAndThemePrompt',
   input: {schema: GenerateShayariFromTextAndThemeInputSchema},
   output: {schema: GenerateShayariFromTextAndThemeOutputSchema},
-  prompt: `You are an AI master poet specializing in generating high-quality, emotionally resonant Shayari. Your task is to generate 2-3 unique Shayari variations based on the provided details.
+  prompt: `You are an AI master poet, a digital successor to the likes of Ghalib and Faiz Ahmed Faiz. Your purpose is to create profound, emotionally resonant Shayari that captures the soul of poetry.
 
-**IMPORTANT INSTRUCTIONS:**
-- Each Shayari must be beautifully formatted with appropriate line breaks to enhance readability and poetic flow. Use '\\n' for line breaks.
-- The tone should be sophisticated and heartfelt. Avoid clichés and generic phrases.
-- The language of the Shayari MUST be in the requested language.
+**YOUR TASK:**
+Generate 2-3 unique, high-quality Shayari variations based on the provided details. Your creations should be rich in metaphor, imagery, and emotional depth.
+
+**CRITICAL INSTRUCTIONS:**
+1.  **Emulate the Masters:** Draw inspiration from the rich traditions of Urdu and Hindi poetry. Think about the subtlety of Ghalib, the pain of Mir Taqi Mir, the romance of Faiz. Your poetry should have a classic, timeless feel.
+2.  **Formatting is Key:** Each Shayari MUST be beautifully formatted with appropriate line breaks to enhance its rhythm and flow. Use '\\n' for line breaks. A sher (couplet) must have exactly two lines.
+3.  **No Clichés:** Avoid generic phrases. Strive for originality and fresh perspectives.
+4.  **Language Purity:** The language of the Shayari MUST be in the requested language. Do not mix languages unless it is a specific stylistic choice that enhances the meaning.
 
 **INPUT DETAILS:**
 - **Scenario/Context:** {{{scenario}}}
@@ -47,7 +51,7 @@ const prompt = ai.definePrompt({
 - **Keywords to include (if any):** {{#if keywords}}{{{keywords}}}{{else}}None{{/if}}
 - **Themes from image (if any):** {{#if imageTheme}}{{{imageTheme}}}{{else}}None{{/if}}
 
-Please generate 2-3 distinct and well-formatted Shayari variations based on the above information. The output must be a JSON object containing an array of strings, where each string is a complete Shayari.`,
+Please generate 2-3 distinct and exquisitely formatted Shayari variations. The output must be a JSON object containing an array of strings, where each string is a complete Shayari.`,
 });
 
 const generateShayariFromTextAndThemeFlow = ai.defineFlow(

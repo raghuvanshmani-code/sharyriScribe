@@ -4,6 +4,28 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PenSquare } from 'lucide-react';
 
+const FeatherIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+    <path d="m18 13.5-4.5 4.5" />
+    <path d="m15 11-4.5 4.5" />
+    <path d="m12 8.5-4.5 4.5" />
+    <path d="m22 2-4.5 4.5" />
+  </svg>
+);
+
+
 export default function HomePage() {
   return (
     <AppLayout>
@@ -12,17 +34,20 @@ export default function HomePage() {
           <h2 className="text-3xl font-bold tracking-tight font-headline">Home</h2>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="col-span-1 lg:col-span-3">
+        <div className="grid gap-8">
+          <Card className="col-span-1 lg:col-span-3 border-primary/20 bg-gradient-to-br from-card to-secondary/30 relative overflow-hidden">
+             <div className="absolute -top-10 -right-10 text-primary/10">
+                <FeatherIcon className="w-48 h-48" />
+             </div>
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Welcome to ShayariScribe</CardTitle>
-              <CardDescription>Your personal AI poet is ready to assist you.</CardDescription>
+              <CardDescription>Your personal AI poet is ready to craft verses for you.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col items-start space-y-4">
-              <p>
-                Unleash your creativity and craft beautiful shayari with the power of AI. Whether you're feeling romantic, sad, or just playful, we have the words for you.
+              <p className="max-w-prose">
+                Unleash your creativity and compose beautiful shayari with the power of AI. Whether you're feeling romantic, melancholic, or just playful, we have the words for your heart's expression.
               </p>
-              <Button asChild>
+              <Button asChild className="shadow-lg shadow-primary/20">
                 <Link href="/new">
                   <PenSquare className="mr-2 h-4 w-4" />
                   Create New Shayari
