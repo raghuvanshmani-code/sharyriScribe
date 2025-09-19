@@ -14,12 +14,9 @@ import {z} from 'genkit';
 const GenerateShayariFromTextAndThemeInputSchema = z.object({
   scenario: z.string().describe('The scenario or context for the shayari.'),
   emotion: z.string().describe('The emotion or intent of the shayari (e.g., Love, Sadness).'),
+  language: z.string().describe('Preferred language for the shayari (English, Hindi, Urdu).'),
   keywords: z.string().optional().describe('Optional keywords to include in the shayari.'),
   imageTheme: z.string().optional().describe('Optional themes extracted from an uploaded image.'),
-  userPreferences: z.object({
-    language: z.string().describe('Preferred language for the shayari (English, Hindi, Urdu).'),
-    writingStyle: z.string().describe('Preferred writing style (Modern, Romantic, Sad, etc.).'),
-  }).optional().describe('User profile preferences to tailor the shayari.'),
 });
 export type GenerateShayariFromTextAndThemeInput = z.infer<typeof GenerateShayariFromTextAndThemeInputSchema>;
 
@@ -36,19 +33,21 @@ const prompt = ai.definePrompt({
   name: 'generateShayariFromTextAndThemePrompt',
   input: {schema: GenerateShayariFromTextAndThemeInputSchema},
   output: {schema: GenerateShayariFromTextAndThemeOutputSchema},
-  prompt: `You are an AI poet specializing in generating Shayari (a form of Urdu poetry). You are given a scenario, emotion, optional keywords and optional themes from an image, and user preferences to generate 2-3 unique Shayari variations.
+  prompt: `You are an AI master poet specializing in generating high-quality, emotionally resonant Shayari. Your task is to generate 2-3 unique Shayari variations based on the provided details.
 
-Scenario/Context: {{{scenario}}}
-Emotion/Intent: {{{emotion}}}
-Keywords: {{#if keywords}}{{{keywords}}}{{else}}None{{/if}}
-Image Themes: {{#if imageTheme}}{{{imageTheme}}}{{else}}None{{/if}}
-User Preferences:
-  Language: {{#if userPreferences}}{{{userPreferences.language}}}{{else}}Any{{/if}}
-  Writing Style: {{#if userPreferences}}{{{userPreferences.writingStyle}}}{{else}}Any{{/if}}
+**IMPORTANT INSTRUCTIONS:**
+- Each Shayari must be beautifully formatted with appropriate line breaks to enhance readability and poetic flow. Use '\\n' for line breaks.
+- The tone should be sophisticated and heartfelt. Avoid clichés and generic phrases.
+- The language of the Shayari MUST be in the requested language.
 
-Generate 2-3 distinct Shayari variations based on the above information. Ensure each variation captures the essence of the scenario, emotion, and any provided keywords or image themes. Adhere to the user's preferred language and writing style if provided. The output should be an array of strings, where each string is a Shayari variation.
+**INPUT DETAILS:**
+- **Scenario/Context:** {{{scenario}}}
+- **Primary Emotion/Intent:** {{{emotion}}}
+- **Language:** {{{language}}}
+- **Keywords to include (if any):** {{#if keywords}}{{{keywords}}}{{else}}None{{/if}}
+- **Themes from image (if any):** {{#if imageTheme}}{{{imageTheme}}}{{else}}None{{/if}}
 
-Output:`,
+Please generate 2-3 distinct and well-formatted Shayari variations based on the above information. The output must be a JSON object containing an array of strings, where each string is a complete Shayari.`,
 });
 
 const generateShayariFromTextAndThemeFlow = ai.defineFlow(

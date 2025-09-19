@@ -29,6 +29,7 @@ import ShayariCard from './shayari-card';
 const generatorSchema = z.object({
   scenario: z.string().min(10, { message: 'Please describe the scenario in at least 10 characters.' }),
   emotion: z.string({ required_error: 'Please select an emotion.' }),
+  language: z.string({ required_error: 'Please select a language.' }),
   keywords: z.string().optional(),
 });
 
@@ -43,6 +44,12 @@ export default function ShayariGenerator() {
 
   const form = useForm<z.infer<typeof generatorSchema>>({
     resolver: zodResolver(generatorSchema),
+    defaultValues: {
+      scenario: '',
+      emotion: 'Love',
+      language: 'Urdu',
+      keywords: '',
+    }
   });
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -148,6 +155,26 @@ export default function ShayariGenerator() {
                         <SelectContent>
                           {['Love', 'Sadness', 'Motivation', 'Friendship', 'Apology', 'Fun', 'Nostalgic'].map((e) => (
                             <SelectItem key={e} value={e}>{e}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="language"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Language</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger><SelectValue placeholder="Select a language" /></SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {['Urdu', 'Hindi', 'English'].map((lang) => (
+                            <SelectItem key={lang} value={lang}>{lang}</SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
