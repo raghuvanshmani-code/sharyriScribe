@@ -50,7 +50,9 @@ export const signInWithEmail = async (email: string, password: string) => {
 export const signInAsGuest = async () => {
   try {
     const result = await signInAnonymously(auth);
-    return { user: result.user };
+    const user = result.user;
+    await createUserProfile(user, { isGuest: true });
+    return { user };
   } catch (error) {
     return { error };
   }
