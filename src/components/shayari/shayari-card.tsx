@@ -1,13 +1,10 @@
 'use client';
 
-import { useState } from 'react';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Heart, Share2, Copy } from 'lucide-react';
-import { useAuth } from '@/hooks/use-auth';
+import { Heart, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { savePoem } from '@/lib/firebase/firestore';
-import SignUpPromptDialog from '../shared/signup-prompt-dialog';
 
 type ShayariCardProps = {
   content: string;
@@ -18,30 +15,15 @@ type ShayariCardProps = {
 };
 
 export default function ShayariCard({ content, scenario, emotion, keywords, isSaved = false }: ShayariCardProps) {
-  const { user, isGuest } = useAuth();
   const { toast } = useToast();
-  const [showSignUpPrompt, setShowSignUpPrompt] = useState(false);
 
   const handleSave = async () => {
-    if (isGuest) {
-      setShowSignUpPrompt(true);
-      return;
-    }
-    if (user) {
-      try {
-        await savePoem(user.uid, { content, scenario, emotion, keywords });
-        toast({
-          title: 'Shayari Saved!',
-          description: 'It has been added to your collection.',
-        });
-      } catch (error) {
-        toast({
-          variant: 'destructive',
-          title: 'Save failed',
-          description: 'Could not save the shayari. Please try again.',
-        });
-      }
-    }
+    // This is a placeholder for when auth is re-enabled.
+    // For now, we'll just show a toast message.
+    toast({
+      title: 'Save Feature',
+      description: 'User authentication is required to save shayaris.',
+    });
   };
 
   const handleCopy = () => {
@@ -66,13 +48,8 @@ export default function ShayariCard({ content, scenario, emotion, keywords, isSa
             <Copy className="h-4 w-4" />
             <span className="sr-only">Copy</span>
           </Button>
-          {/* <Button variant="ghost" size="icon">
-            <Share2 className="h-4 w-4" />
-            <span className="sr-only">Share</span>
-          </Button> */}
         </CardFooter>
       </Card>
-      <SignUpPromptDialog open={showSignUpPrompt} onOpenChange={setShowSignUpPrompt} />
     </>
   );
 }

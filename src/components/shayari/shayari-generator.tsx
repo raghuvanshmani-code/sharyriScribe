@@ -18,7 +18,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { useAuth } from '@/hooks/use-auth';
 import { Loader2, UploadCloud, Wand2, RefreshCw } from 'lucide-react';
 import { generateShayariFromTextAndTheme } from '@/ai/flows/generate-shayari-from-text-and-theme';
 import { suggestThemesFromImage } from '@/ai/flows/suggest-themes-from-image';
@@ -34,7 +33,6 @@ const generatorSchema = z.object({
 });
 
 export default function ShayariGenerator() {
-  const { isGuest } = useAuth();
   const { toast } = useToast();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -48,15 +46,6 @@ export default function ShayariGenerator() {
   });
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (isGuest) {
-      toast({
-        variant: 'destructive',
-        title: 'Feature Locked',
-        description: 'Image upload is not available for guest users. Please sign up.',
-      });
-      return;
-    }
-
     const file = event.target.files?.[0];
     if (!file) return;
 
@@ -182,13 +171,12 @@ export default function ShayariGenerator() {
                   <FormLabel>Upload Image (Optional)</FormLabel>
                   <FormControl>
                     <div className="relative">
-                      <Input id="image-upload" type="file" accept="image/*" className="w-full" onChange={handleImageUpload} disabled={isGuest || isUploading}/>
+                      <Input id="image-upload" type="file" accept="image/*" className="w-full" onChange={handleImageUpload} disabled={isUploading}/>
                       <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                          {isUploading ? <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /> : <UploadCloud className="h-5 w-5 text-muted-foreground" />}
                       </div>
                     </div>
                   </FormControl>
-                  {isGuest && <FormDescription>Sign up to upload an image and get themes.</FormDescription>}
                    {imageThemes.length > 0 && (
                     <div className="flex flex-wrap gap-2 pt-2">
                         {imageThemes.map(theme => <Badge key={theme} variant="secondary">{theme}</Badge>)}
