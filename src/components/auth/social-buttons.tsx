@@ -3,6 +3,7 @@
 import { Button } from '../ui/button';
 import { signInWithGoogle } from '@/lib/firebase/auth';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 type SocialButtonsProps = {
   isLoading: boolean;
@@ -17,10 +18,17 @@ const GoogleIcon = () => (
 
 export default function SocialButtons({ isLoading, setIsLoading }: SocialButtonsProps) {
   const router = useRouter();
+  const { toast } = useToast();
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
-    const { error } = await signInWithGoogle();
-    if (!error) {
+    const { user, error } = await signInWithGoogle();
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Sign In Failed',
+        description: (error as Error).message || 'An unknown error occurred.',
+      });
+    } else if (user) {
       router.push('/home');
     }
     setIsLoading(false);

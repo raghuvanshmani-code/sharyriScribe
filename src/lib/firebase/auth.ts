@@ -19,9 +19,9 @@ export const signInWithGoogle = async () => {
     const result = await signInWithPopup(auth, googleProvider);
     const user = result.user;
     await createUserProfile(user);
-    return { user };
+    return { user, error: null };
   } catch (error) {
-    return { error };
+    return { user: null, error };
   }
 };
 
