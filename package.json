@@ -10,6 +10,10 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
+    "export": "next export",
+    "deploy:gh": "npm run build && npm run export && gh-pages -d out -b gh-pages"
+}
+
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.14.1",
@@ -65,3 +69,4 @@
     "typescript": "^5"
   }
 }
+
