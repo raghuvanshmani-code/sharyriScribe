@@ -2,6 +2,7 @@
 
 import { Button } from '../ui/button';
 import { signInWithGoogle } from '@/lib/firebase/auth';
+import { useRouter } from 'next/navigation';
 
 type SocialButtonsProps = {
   isLoading: boolean;
@@ -15,10 +16,13 @@ const GoogleIcon = () => (
 )
 
 export default function SocialButtons({ isLoading, setIsLoading }: SocialButtonsProps) {
+  const router = useRouter();
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
-    await signInWithGoogle();
-    // On success, AuthProvider will handle redirect
+    const { error } = await signInWithGoogle();
+    if (!error) {
+      router.push('/home');
+    }
     setIsLoading(false);
   };
 

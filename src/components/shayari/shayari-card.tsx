@@ -7,6 +7,9 @@ import { useToast } from '@/hooks/use-toast';
 import type { Poem } from '@/lib/types';
 import { useCollection } from '@/hooks/use-collection';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/use-auth';
+import SignUpPromptDialog from '../shared/signup-prompt-dialog';
+import { useState } from 'react';
 
 type ShayariCardProps = {
   poem: Poem;
@@ -16,10 +19,16 @@ type ShayariCardProps = {
 export default function ShayariCard({ poem, isSaved = false }: ShayariCardProps) {
   const { toast } = useToast();
   const { saveShayari, isPoemSaved } = useCollection();
+  const { isGuest } = useAuth();
+  const [isSignUpPromptOpen, setIsSignUpPromptOpen] = useState(false);
   
   const saved = isSaved || isPoemSaved(poem);
 
   const handleSave = async () => {
+    if (isGuest) {
+      setIsSignUpPromptOpen(true);
+      return;
+    }
     saveShayari(poem);
     toast({
       title: 'Added to Collection!',
@@ -56,6 +65,7 @@ export default function ShayariCard({ poem, isSaved = false }: ShayariCardProps)
           </Button>
         </CardFooter>
       </Card>
+      <SignUpPromptDialog open={isSignUpPromptOpen} onOpenChange={setIsSignUpPromptOpen} />
     </>
   );
 }

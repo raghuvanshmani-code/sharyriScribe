@@ -1,4 +1,4 @@
-import { Home, PenSquare, Heart, type LucideIcon } from 'lucide-react';
+import { Home, PenSquare, Heart, User, type LucideIcon } from 'lucide-react';
 
 type NavLink = {
   href: string;

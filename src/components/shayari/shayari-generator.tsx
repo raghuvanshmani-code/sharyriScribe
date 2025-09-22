@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -24,6 +23,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import ShayariCard from './shayari-card';
 import type { Poem } from '@/lib/types';
+import { useAuth } from '@/hooks/use-auth';
 
 const generatorSchema = z.object({
   scenario: z.string().min(10, { message: 'Please describe the scenario in at least 10 characters.' }),
@@ -34,6 +34,7 @@ const generatorSchema = z.object({
 
 export default function ShayariGenerator() {
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const [isLoading, setIsLoading] = useState(false);
   const [shayaris, setShayaris] = useState<Poem[]>([]);
@@ -59,13 +60,14 @@ export default function ShayariGenerator() {
         ...values,
       });
       const poems: Poem[] = result.shayariVariations.map((content, index) => ({
-        id: `${Date.now()}-${index}`, // Simple unique ID for session
-        userId: 'guest',
+        id: `${Date.now()}-${index}`,
+        userId: user?.uid || 'guest',
         content,
         scenario: values.scenario,
         emotion: values.emotion,
+        language: values.language,
         keywords: values.keywords,
-        createdAt: new Date(), // Using client date for simplicity
+        createdAt: new Date(),
       }));
       setShayaris(poems);
     } catch (error) {

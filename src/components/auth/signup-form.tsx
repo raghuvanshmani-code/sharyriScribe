@@ -12,6 +12,7 @@ import { Separator } from '../ui/separator';
 import SocialButtons from './social-buttons';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 
 const formSchema = z.object({
@@ -23,6 +24,7 @@ const formSchema = z.object({
 export default function SignUpForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -42,8 +44,9 @@ export default function SignUpForm() {
         title: 'Sign Up Failed',
         description: (error as Error).message || 'An unknown error occurred.',
       });
+    } else {
+      router.push('/home');
     }
-    // On success, the AuthProvider will redirect.
     setIsLoading(false);
   }
 

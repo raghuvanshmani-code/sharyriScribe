@@ -12,6 +12,7 @@ import { Separator } from '../ui/separator';
 import SocialButtons from './social-buttons';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -21,6 +22,7 @@ const formSchema = z.object({
 export default function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -39,15 +41,24 @@ export default function LoginForm() {
         title: 'Login Failed',
         description: (error as Error).message || 'An unknown error occurred.',
       });
+    } else {
+      router.push('/home');
     }
-    // On success, the AuthProvider will redirect.
     setIsLoading(false);
   }
 
   const handleGuestLogin = async () => {
     setIsLoading(true);
-    await signInAsGuest();
-    // On success, the AuthProvider will redirect.
+    const { error } = await signInAsGuest();
+    if (error) {
+       toast({
+        variant: 'destructive',
+        title: 'Guest Login Failed',
+        description: (error as Error).message || 'An unknown error occurred.',
+      });
+    } else {
+       router.push('/home');
+    }
     setIsLoading(false);
   }
 

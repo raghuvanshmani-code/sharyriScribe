@@ -8,7 +8,7 @@ import {
   updateProfile as updateFirebaseProfile,
   type User,
 } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from './config';
 import type { UserProfile } from '../types';
 
@@ -18,8 +18,7 @@ export const signInWithGoogle = async () => {
   try {
     const result = await signInWithPopup(auth, googleProvider);
     const user = result.user;
-    // Create user profile if it doesn't exist
-    await createUserProfile(user, { isGuest: false });
+    await createUserProfile(user);
     return { user };
   } catch (error) {
     return { error };
@@ -31,7 +30,7 @@ export const signUpWithEmail = async (email: string, password: string, displayNa
     const result = await createUserWithEmailAndPassword(auth, email, password);
     const user = result.user;
     await updateFirebaseProfile(user, { displayName });
-    await createUserProfile(user, { displayName, isGuest: false });
+    await createUserProfile(user, { displayName });
     return { user };
   } catch (error) {
     return { error };
@@ -70,15 +69,20 @@ export const signOutUser = async () => {
 
 export const createUserProfile = async (
   user: User,
-  additionalData: Partial<UserProfile>
+  additionalData: Partial<UserProfile> = {}
 ) => {
   const userRef = doc(db, `users/${user.uid}`);
-  const profileData: UserProfile = {
-    uid: user.uid,
-    email: user.email,
-    displayName: user.displayName || additionalData.displayName || 'Anonymous Poet',
-    isGuest: user.isAnonymous,
-    ...additionalData,
-  };
-  await setDoc(userRef, { profile: profileData }, { merge: true });
+  const docSnap = await getDoc(userRef);
+  if (!docSnap.exists()) {
+    const profileData: UserProfile = {
+      uid: user.uid,
+      email: user.email,
+      displayName: user.displayName || additionalData.displayName || 'Anonymous Poet',
+      photoURL: user.photoURL,
+      isGuest: user.isAnonymous,
+      createdAt: serverTimestamp(),
+      ...additionalData,
+    };
+    await setDoc(userRef, { profile: profileData });
+  }
 };
