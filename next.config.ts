@@ -33,3 +33,13 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'export',           // static HTML export
+  basePath: '/shayrriScribe', // repo pages path — IMPORTANT
+  trailingSlash: true,        // sometimes helps with static hosting
+};
+
+module.exports = nextConfig;
