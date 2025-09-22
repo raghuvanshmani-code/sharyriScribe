@@ -17,21 +17,20 @@ const GoogleIcon = () => (
 )
 
 export default function SocialButtons({ isLoading, setIsLoading }: SocialButtonsProps) {
-  const router = useRouter();
   const { toast } = useToast();
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
-    const { user, error } = await signInWithGoogle();
+    const { error } = await signInWithGoogle();
     if (error) {
       toast({
         variant: 'destructive',
         title: 'Sign In Failed',
         description: (error as Error).message || 'An unknown error occurred.',
       });
-    } else if (user) {
-      router.push('/home');
+      setIsLoading(false);
     }
-    setIsLoading(false);
+    // We don't handle success here, as the page will redirect.
+    // The redirect result is handled in the AuthProvider or login page.
   };
 
   return (

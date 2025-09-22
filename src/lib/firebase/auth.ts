@@ -1,7 +1,8 @@
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   GoogleAuthProvider,
   signOut,
   signInAnonymously,
@@ -16,14 +17,27 @@ const googleProvider = new GoogleAuthProvider();
 
 export const signInWithGoogle = async () => {
   try {
-    const result = await signInWithPopup(auth, googleProvider);
-    const user = result.user;
-    await createUserProfile(user);
-    return { user, error: null };
+    await signInWithRedirect(auth, googleProvider);
+    // No user returned here, we'll get it after redirect
+    return { error: null };
+  } catch (error) {
+    return { error };
+  }
+};
+
+export const handleRedirectResult = async () => {
+   try {
+    const result = await getRedirectResult(auth);
+    if (result && result.user) {
+      const user = result.user;
+      await createUserProfile(user);
+      return { user, error: null };
+    }
+    return { user: null, error: null };
   } catch (error) {
     return { user: null, error };
   }
-};
+}
 
 export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
   try {

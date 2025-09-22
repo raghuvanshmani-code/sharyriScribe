@@ -4,12 +4,13 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyA85G1vuBcwyym6mh1KhHda6NUQihKkkXU",
+  authDomain: "shayriscribe-629cd.firebaseapp.com",
+  projectId: "shayriscribe-629cd",
+  storageBucket: "shayriscribe-629cd.firebasestorage.app",
+  messagingSenderId: "568253536866",
+  appId: "1:568253536866:web:61c5a13f9c7f4b65ac4f3b",
+  measurementId: "G-9WV659K7B2"
 };
 
 // Initialize Firebase
